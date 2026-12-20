@@ -1,0 +1,68 @@
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow dark">LEARN. CONNECT. GROW.</p>
+        <h2>Good questions lead to great breakthroughs.</h2>
+        <p>Find a peer mentor, share what you know, and make every study session count.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <span class="ring"></span>
+        <span class="tile t1"><svg class="ic"><use href="#i-book"/></svg></span>
+        <span class="tile t2"><svg class="ic"><use href="#i-spark"/></svg></span>
+    </div>
+</section>
+
+<div class="stats">
+    <div class="card stat">
+        <span class="chip"><svg class="ic"><use href="#i-chat"/></svg></span>
+        <p>Booking requests</p>
+        <strong>${totalBookings}</strong>
+    </div>
+    <div class="card stat">
+        <span class="chip"><svg class="ic"><use href="#i-star"/></svg></span>
+        <p>Average student rating</p>
+        <strong>
+            <c:choose>
+                <c:when test="${overallRating > 0}"><fmt:formatNumber value="${overallRating}" minFractionDigits="1" maxFractionDigits="1"/></c:when>
+                <c:otherwise>&mdash;</c:otherwise>
+            </c:choose>
+        </strong>
+    </div>
+    <div class="card stat">
+        <span class="chip"><svg class="ic"><use href="#i-clock"/></svg></span>
+        <p>Hours completed</p>
+        <strong><fmt:formatNumber value="${hoursCompleted}" minFractionDigits="0" maxFractionDigits="1"/></strong>
+    </div>
+</div>
+
+<h3 class="section-title">Community insights</h3>
+<div class="grid-2">
+    <div class="card">
+        <h4>Most requested subjects</h4>
+        <c:if test="${empty topSubjects}"><p class="empty">No subjects requested yet. Requests will appear here.</p></c:if>
+        <c:forEach var="s" items="${topSubjects}">
+            <div class="bar-row">
+                <div class="bar-label"><c:out value="${s.label}"/></div>
+                <div class="bar"><span style="width:${s.percent}%"></span></div>
+                <div class="bar-val"><fmt:formatNumber value="${s.value}" maxFractionDigits="0"/></div>
+            </div>
+        </c:forEach>
+    </div>
+    <div class="card">
+        <h4>Completed hours by faculty</h4>
+        <c:if test="${empty facultyHours}"><p class="empty">Completed sessions will appear here.</p></c:if>
+        <c:forEach var="s" items="${facultyHours}">
+            <div class="bar-row">
+                <div class="bar-label"><c:out value="${s.label}"/></div>
+                <div class="bar"><span style="width:${s.percent}%"></span></div>
+                <div class="bar-val"><fmt:formatNumber value="${s.value}" maxFractionDigits="1"/> h</div>
+            </div>
+        </c:forEach>
+    </div>
+</div>
+
+<h3 class="section-title">How StudyMate works</h3>
+<div class="card steps">
+    <div class="step"><span class="num">1</span><div><strong>Tutors post a time</strong><p>Share a subject and an available study block.</p></div></div>
+    <div class="step"><span class="num">2</span><div><strong>Students request a session</strong><p>Find an open slot by tutor or subject and send a request.</p></div></div>
+    <div class="step"><span class="num">3</span><div><strong>Learn together</strong><p>Tutors approve requests, complete sessions, and collect feedback.</p></div></div>
+</div>

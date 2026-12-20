@@ -1,0 +1,53 @@
+<%-- Month calendar + upcoming list. Needs: calTitle, calPrev, calNext, calNow, calDays, calBase, upcoming --%>
+<h3 class="section-title">Upcoming sessions</h3>
+<div class="cal-wrap">
+    <div class="card cal">
+        <div class="cal-head">
+            <a class="cal-nav" href="${ctx}${calBase}?month=${calPrev}" aria-label="Previous month">&#8249;</a>
+            <h4>${calTitle}</h4>
+            <a class="cal-nav" href="${ctx}${calBase}?month=${calNext}" aria-label="Next month">&#8250;</a>
+            <a class="btn small ghost" href="${ctx}${calBase}?month=${calNow}">Today</a>
+        </div>
+        <div class="cal-grid">
+            <div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div>
+            <div class="dow">Fri</div><div class="dow">Sat</div><div class="dow">Sun</div>
+            <c:forEach var="d" items="${calDays}">
+                <c:choose>
+                    <c:when test="${not d.inMonth}"><div class="cell blank"></div></c:when>
+                    <c:otherwise>
+                        <div class="cell ${d.today ? 'today' : ''} ${d.past ? 'past' : ''}">
+                            <span class="dnum">${d.day}</span>
+                            <c:forEach var="b" items="${d.sessions}">
+                                <div class="evt ${b.status}" title="<c:out value='${b.subjectName}'/> - ${b.startTime} to ${b.endTime} (${b.status})">
+                                    <fmt:formatDate value="${b.startTime}" type="time" pattern="HH:mm"/>
+                                    <c:out value="${role == 'TUTOR' ? b.studentName : b.tutorName}"/>
+                                </div>
+                            </c:forEach>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+            </c:forEach>
+        </div>
+        <div class="legend">
+            <span><i class="dot PENDING"></i>Pending</span>
+            <span><i class="dot APPROVED"></i>Approved</span>
+            <span><i class="dot COMPLETED"></i>Completed</span>
+        </div>
+    </div>
+
+    <div class="card upcoming">
+        <h4>Next sessions</h4>
+        <c:if test="${empty upcoming}"><p class="empty">No upcoming sessions yet.</p></c:if>
+        <c:forEach var="b" items="${upcoming}">
+            <div class="up-item">
+                <div class="up-date"><strong><fmt:formatDate value="${b.date}" pattern="dd"/></strong><span><fmt:formatDate value="${b.date}" pattern="MMM"/></span></div>
+                <div class="up-info">
+                    <strong><c:out value="${b.subjectName}"/></strong>
+                    <span>${b.startTime} - ${b.endTime}</span>
+                    <span class="muted">with <c:out value="${role == 'TUTOR' ? b.studentName : b.tutorName}"/></span>
+                </div>
+                <span class="badge ${b.status}">${b.status}</span>
+            </div>
+        </c:forEach>
+    </div>
+</div>

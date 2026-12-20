@@ -1,0 +1,14 @@
+<c:choose>
+<c:when test="${empty sessionScope.user}">
+</main>
+<footer class="foot guest-foot"><span>&copy; StudyMate Academic Mentoring</span><span>Learn together. Go further.</span></footer>
+</c:when>
+<c:otherwise>
+        </main>
+        <footer class="foot"><span>&copy; StudyMate Academic Mentoring</span><span>Learn together. Go further.</span></footer>
+    </div>
+</div>
+</c:otherwise>
+</c:choose>
+</body>
+</html>
